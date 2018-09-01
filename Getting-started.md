@@ -65,7 +65,7 @@ Starting Kitura on port 8080...
 
 Point your browser to `http://localhost:8080` and you should see our welcome page.
 
-## Run tests
+## Test
 
 Before you can run the test suite, you need to import the **aroundthetable-test** database. This database provides a fixed environment for the tests to run in.
 
