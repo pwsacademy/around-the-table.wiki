@@ -26,4 +26,4 @@ We recommend you explore the [Swift Blog](https://github.com/svanimpe/swift-blog
 
 ## Getting started
 
-Once you've checked off these prerequisites, head over to the [getting started](https://github.com/svanimpe/around-the-table/wiki/Getting-started) page to learn how to clone and run this project.
+Once you've checked off these prerequisites, head over to the [getting started](https://github.com/svanimpe/around-the-table/wiki/Getting-started) page to learn how to run this project.
