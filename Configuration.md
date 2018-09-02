@@ -7,16 +7,16 @@ This page explains how the project is configured and lists the available setting
 Settings are loaded from two sources:
 
 - [**settings.json**](https://github.com/svanimpe/around-the-table/blob/master/Configuration/settings.json) contains default settings suitable for a development environment.
-- Environment variables provide private settings, such as API tokens, and can overwrite default settings.
+- Environment variables provide private settings, such as API tokens, and overwrite default settings.
 
 Settings follow these naming conventions:
 
 - Names are written in all caps.
 - Underscores are used as word separators.
 - Double underscores are used as separators for nested settings.
-- All settings are prefixed with **ATT** to avoid conflicts with other environment variables.
+- The prefix **ATT** is used to avoid conflicts with other environment variables.
 
-The [`Settings`](https://github.com/svanimpe/around-the-table/blob/master/Sources/AroundTheTable/Settings.swift) type provides type-safe access to these settings. It uses the [Configuration](https://github.com/IBM-Swift/Configuration) package to load and merge settings from both sources.
+The [`Settings`](https://github.com/svanimpe/around-the-table/blob/master/Sources/AroundTheTable/Settings.swift) type provides type-safe access to settings. It uses the [Configuration](https://github.com/IBM-Swift/Configuration) package to load and merge settings from both sources.
 
 ## Basic settings
 
@@ -56,13 +56,13 @@ A default value is provided by [**settings.json**](https://github.com/svanimpe/a
 
 An API key for Google Maps and Places.
 
-A default value is provided by [**settings.json**](https://github.com/svanimpe/around-the-table/blob/master/Configuration/settings.json). However, this key is unrestricted and should only be used for development. In a production environment, you should overwrite this key with your own, restricted key.
+A default value is provided by [**settings.json**](https://github.com/svanimpe/around-the-table/blob/master/Configuration/settings.json). However, the default key is unrestricted and should only be used for development. In a production environment, you should set your own, restricted key.
 
 **ATT__SESSION_SECRET**
 
 A secret used to encrypt the session cookie.
 
-A default value is provided by [**settings.json**](https://github.com/svanimpe/around-the-table/blob/master/Configuration/settings.json). In a production environment, you should overwrite this. Any random string will do.
+A default value is provided by [**settings.json**](https://github.com/svanimpe/around-the-table/blob/master/Configuration/settings.json). In a production environment, you should set your own secret. Any random string will do.
 
 ## Database
 
@@ -95,20 +95,21 @@ A default value is provided by [**settings.json**](https://github.com/svanimpe/a
 
 **ATT__GOOGLE__COUNTRIES**
 
-An array of country codes. When the user has to enter an address, the Google Places autocompletion results will be limited to these countries.
+An array of country codes. Google Places autocompletion results will be limited to these countries.
 
 A default value is provided by [**settings.json**](https://github.com/svanimpe/around-the-table/blob/master/Configuration/settings.json).
 
 **ATT__LOCALE**
 
-The locale identifier for your area. This is used to localize anything that needs localization, such as views, strings and dates. The list of valid identifiers is available via the `Locale.availableIdentifiers` property.
+The locale identifier for your area. This is used to localize anything that needs localization, such as views, strings and dates. A list of valid identifiers is available via the `Locale.availableIdentifiers` property.
 
 A default value is provided by [**settings.json**](https://github.com/svanimpe/around-the-table/blob/master/Configuration/settings.json).
 
 To add support for a new locale, you need to localize the following files:
 
-- **Views/locale** contains the Stencil templates used to render the web front-end.
-- **strings-locale.json** contains all localized strings. The [`Strings`](https://github.com/svanimpe/around-the-table/blob/master/Sources/AroundTheTable/Strings.swift) type provides type-safe access to these strings.
+- **Views/locale** contains the templates used to render the web front-end.
+- **Configuration/strings-locale.json** contains all localized strings.\
+The [`Strings`](https://github.com/svanimpe/around-the-table/blob/master/Sources/AroundTheTable/Strings.swift) type provides type-safe access to these strings.
 
 **ATT__TIME_ZONE**
 
@@ -118,13 +119,26 @@ A default value is provided by [**settings.json**](https://github.com/svanimpe/a
 
 ## Facebook Web Login
 
+To enable Facebook Web Login, you need to create a Facebook application:
+
+- Head over to [developers.facebook.com](https://developers.facebook.com).
+- Create a new application.
+- Add the Facebook Login product to this app. You can ignore the quick start as we don't use the SDK.
+- Find the settings for Facebook Login.
+- Verify Web OAuth Login is enabled.
+- Add `http://localhost:8080/authentication/facebook/callback` to the list of valid redirect URIs.
+
+Then set the following settings.
+
 **ATT__FACEBOOK__APP**
 
-A default value is provided by [**settings.json**](https://github.com/svanimpe/around-the-table/blob/master/Configuration/settings.json).
+Your Facebook App ID.
 
 **ATT__FACEBOOK__SECRET**
 
-A default value is provided by [**settings.json**](https://github.com/svanimpe/around-the-table/blob/master/Configuration/settings.json).
+Your Facebook App Secret.
+
+Default values are provided by [**settings.json**](https://github.com/svanimpe/around-the-table/blob/master/Configuration/settings.json) but these are only enough to run the app. Facebook Web Login won't work unless you provide your own credentials.
 
 ## Cloud Object Storage
 
