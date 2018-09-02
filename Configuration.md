@@ -1,5 +1,3 @@
-[work in progress]
-
 This page explains how the project is configured and lists the available settings.
 
 ## Sources
@@ -128,7 +126,7 @@ To enable Facebook Web Login, you need to create a Facebook application:
 - Verify Web OAuth Login is enabled.
 - Add `http://localhost:8080/authentication/facebook/callback` to the list of valid redirect URIs.
 
-Then set the following settings.
+Then set the following settings:
 
 **ATT__FACEBOOK__APP**
 
@@ -142,5 +140,16 @@ Default values are provided by [**settings.json**](https://github.com/svanimpe/a
 
 ## Cloud Object Storage
 
-**ATT__COS__API_KEY**
+Cloud Object Storage is used to cache images returned from BoardGameGeek and Facebook. This avoids deep linking to external servers. There is no need to enable Cloud Object Storage in a development environment, but you should always enable it in a production environment.
+
+See [Deploying to IBM Cloud](https://github.com/svanimpe/around-the-table/wiki/Deploying-to-IBM-Cloud) for information on how to set up Cloud Object Storage, then set the following settings:
+
 **ATT__COS__BUCKET_URL**
+
+The URL of your bucket.
+
+**ATT__COS__API_KEY**
+
+An API key with permission to create files in your bucket.
+
+Enabling Cloud Object Storage will also enable the corresponding tests.
