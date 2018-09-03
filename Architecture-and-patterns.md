@@ -49,7 +49,11 @@ A tabletop game. Most of this data is gathered from BoardGameGeek's XML API.
 
 **Activity**
 
-A gaming activity. An activity is created by a host who sets the date and time, and a headlining game. Users can then request to join this activity by submitting a registration.
+A gaming activity is created by a host who sets the date and time, and a headlining game. Users can then request to join this activity by submitting a registration.
+
+**Conversation**
+
+A conversation between two users regarding an activity. Notifications regarding an activity and its registrations show up as messages in a conversation.
 
 **Location**
 
@@ -59,20 +63,30 @@ The location of a user or activity.
 
 A pair of coordinates describing a geographic point. These are used as part of locations and to calculate distances.
 
-
-
 **Sponsor**
 
-
+Sponsors aren't users and are stored separately. A sponsor has a weight that determines how often the sponsor is shown.
 
 ## Persistence
 
-- Extend models for BSON Primitive, also BSONExtensions
-- Layer (except for ObjectId)
-- SQL vs NoSQL
-- Extension oriented
+### Layer
 
-## Routing
+Persistence is implemented as a proper layer. While the routing layer isn't completely agnostic of how the persistence layer is implemented, it only interfaces with the persistence layer and never the database directly.
+
+There is a one-way dependency between the routing layer and the persistence layer. The routing layer depends on the persistence layer, but the latter is agnostic of how it is used.
+
+### Extension-oriented
+
+### Conversion
+- Extend models for BSON Primitive, also BSONExtensions
+
+### SQL vs. NoSQL
+
+The primary reason this project uses MongoDB is that, at the time the project started, it had by far the best driver support, thanks to [MongoKitten](https://github.com/OpenKitten/MongoKitten).
+
+While this choice has provided some benefits, it also has it drawbacks. We'd love to see a fork of this project reimplement the persistence layer on top of a properly normalized SQL database. This would allow us to compare both implementations and re-evaluate our decision.
+
+## Routes
 
 - Extension oriented
 - Subrouters (router.route("prefix"))
