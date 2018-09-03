@@ -39,7 +39,7 @@ The following types are used throughout the application:
 
 [**User**](https://github.com/svanimpe/around-the-table/blob/master/Sources/AroundTheTable/Models/User.swift)
 
-A user can host and join activities and has one or more authentication credentials.
+A user can host and join activities.
 
 [**Game**](https://github.com/svanimpe/around-the-table/blob/master/Sources/AroundTheTable/Models/Game.swift)
 
@@ -95,19 +95,19 @@ This technique has several benefits:
 - There is only one object to inject into users of the persistence layer.
 - A single object improves discoverability. All persistence operations are methods on this object. The grouping of methods into repositories is somewhat arbitrary.
 
-### BSON conversion
+### BSON
 
 Model types include extensions to conform them to the `BSON.Primitive` protocol. This makes it possible to use models in BSON documents.
 
-These extensions also include a failable initializer to initialize a model from a BSON primitive. These initializers are similar to the ones provided by MongoKitten.
+These extensions also include a failable initializer to initialize a model from a BSON primitive, similar to the initializers provided by MongoKitten.
 
-Finally, [**BSONExtensions.swift**](https://github.com/svanimpe/around-the-table/blob/master/Sources/AroundTheTable/Models/BSONExtensions.swift) adds `BSON.Primitive` conformance to Swift types, such as ranges and URLs, so they can also be used in BSON documents.
+[**BSONExtensions.swift**](https://github.com/svanimpe/around-the-table/blob/master/Sources/AroundTheTable/Models/BSONExtensions.swift) adds `BSON.Primitive` conformance to Swift types, such as ranges and URLs, so they can be used in BSON documents.
 
 ### SQL vs. NoSQL
 
 The primary reason this project uses MongoDB is that, at the time the project started, it had by far the best driver support, thanks to [MongoKitten](https://github.com/OpenKitten/MongoKitten).
 
-While this choice has provided some benefits, it also has its drawbacks. We'd love to see a fork of this project reimplement the persistence layer on top of a properly normalized SQL database. This would let us compare both implementations and re-evaluate our decision.
+While this choice has provided some benefits, it also has its drawbacks. We'd love to see a fork of this project reimplement the persistence layer on top of a normalized SQL database. This would let us compare both implementations and re-evaluate our decision.
 
 ## Routes
 
@@ -150,7 +150,7 @@ class Routes {
 /*
  * WebRoutes.swift
  */
-class Routes {
+extension Routes {
 
   func configureWebRoutes(using router: Router) {
     /* ... */
@@ -161,7 +161,7 @@ class Routes {
 /*
  * WebUserRoutes.swift
  */
-class Routes {
+extension Routes {
 
   func configureWebUserRoutes(using router: Router) {
     /* ... */
@@ -179,7 +179,7 @@ When the user submits a form through a POST request, this form is parsed using a
 
 Form types adhere to the following conventions:
 
-- A property's name matches the corresponding `<input>` tag's `name` attribute.
+- Property names match the corresponding `<input>` tag's `name` attribute.
 - Optional form fields are modelled using optionals, not sentinel values.
 - When multiple form fields (such as date components) represent a compound value (such as a date), a computed property is added to return the compound value. This property may return `nil` if one of the form fields is invalid.
 - If a form requires validation, a computed property `isValid` is added to perform this validation.
@@ -193,25 +193,27 @@ guard let form = try? request.read(as: SomeForm.self), form.isValid else {
 }
 ```
 
-This returns a **400 Bad Request** response when a form fails to parse or is invalid.
+This returns a **400 Bad Request** when a form fails to parse or is invalid.
 
 ### View models
 
-View models are `Codable` types that provide a rendering context. They provide a type-safe way of building a rendering context. Kitura converts view models to dictionaries when rendering a response:
+View models are `Codable` types that provide a type-safe way of building the rendering context for a template. Kitura converts view models to dictionaries when rendering a response:
 
 ```swift
 try response.render("template", with: someViewModel)
 ```
 
-View models are single-use types and are never shared. Every template has its own view model and model types aren't used as view models (except for trivial types). While this does result in many similar types, it greatly improves local reasoning, making the application much easier to understand and maintain.
+View models are single-use types and are never shared. Each template has its own view model. Model types aren't reused as view models, except for trivial types. While this does result in many similar types, it greatly improves local reasoning, making the application much easier to understand and maintain.
 
 [**CodableExtensions.swift**](https://github.com/svanimpe/around-the-table/blob/master/Sources/AroundTheTable/Models/CodableExtensions.swift) adds `Codable` conformance to Swift types that are commonly used in view models, such as ranges.
 
 ### Views
 
-Stencil templates are used to render HTML. Inheritance (`{% extends %}`) and composition (`{% include %}`) are used to structure templates:
+Stencil templates are used to render HTML.
 
-- All templates inherit from the parent template [**base.stencil**](https://github.com/svanimpe/around-the-table/blob/master/Views/nl_BE/base.stencil) which provides the main structure of a page.
-- Common snippets have their own files and are included where needed. Snippets can include JavaScript and can be parameterized, effectively creating reusable component, such as an [address picker](https://github.com/svanimpe/around-the-table/blob/master/Views/nl_BE/snippets/address-picker.stencil).
+Inheritance, `{% extends %}`, and composition, `{% include %}`, provide structure and reuse:
 
-A single endpoint may have multiple templates. The activity page, for example, has different templates for when the user is a player or a host. While this does result in some duplicate code, it greatly reduces the complexity of the templates.
+- All templates inherit from the parent template [**base.stencil**](https://github.com/svanimpe/around-the-table/blob/master/Views/nl_BE/base.stencil) which defines the main structure of a page.
+- Common snippets have their own files and are included where needed. Snippets can include JavaScript and can be configured, effectively creating reusable components, such as an [address picker](https://github.com/svanimpe/around-the-table/blob/master/Views/nl_BE/snippets/address-picker.stencil).
+
+A single endpoint may use multiple templates. The activity page, for example, has different templates for when the user is a player or a host. While this does result in some duplicated code, it greatly reduces the complexity of the templates.
