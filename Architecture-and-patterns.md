@@ -1,3 +1,5 @@
+[work in progress]
+
 This page gives an overview of Around The Table's architecture and some of the patterns used in its implementation.
 
 ## Modules
@@ -6,7 +8,7 @@ The project is split into three modules:
 
 - **Main** contains an executable that configures and starts a Kitura server.
 - **AroundTheTable** is a library that contains most of the project's implementation.
-- **AroundTheTableTests** is a test suite for **AroundTheTable**.
+- **AroundTheTableTests** is a test suite for **AroundTheTable**. It contains mostly unit tests but some end-to-end tests as well.
 
 Splitting **Main** from **AroundTheTable** is required for testing as Swift Package Manager doesn't support testing executable targets.
 
@@ -37,10 +39,26 @@ The dotted arrow shows an optional dependency on Cloud Object Storage. If Cloud 
 
 ## Persistence
 
+- Extend models for BSON Primitive, also BSONExtensions
+- Layer (except for ObjectId)
+- SQL vs NoSQL
+- Extension oriented
+
 ## Routing
+
+- Extension oriented
+- Subrouters (router.route("prefix"))
 
 ## Forms
 
+- Don't reuse types
+
 ## View models
 
+- Don't reuse types, local reasoning!
+
 ## Views
+
+- Separate templates per use case, not per page, to simplify control flow
+- Use template inheritance (extends) and composition (include)
+- CodableExtensions
