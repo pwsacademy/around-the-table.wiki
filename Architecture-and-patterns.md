@@ -16,7 +16,7 @@ Splitting **Main** from **AroundTheTable** is required for testing as Swift Pack
 
 Around The Table is a server-side web application. It processes GET and POST requests and returns HTML.
 
-Here's an overview of the project's architecture:
+Here's an overview of the application's architecture:
 
 <p align="center">
     <img src="https://github.com/svanimpe/around-the-table/blob/master/Documentation/Wiki/architecture.png" alt="Architecture diagram">
@@ -36,6 +36,34 @@ The numbered arrows show how a request is processed:
 The dotted arrow shows an optional dependency on Cloud Object Storage. If Cloud Object Storage is enabled, the routing layer will use it to cache images and avoid deep linking into BoardGameGeek or Facebook.
 
 ## Models
+
+The following types are used throughout the application:
+
+**User**
+
+A user has one or more authentication credentials and can host and join activities.
+
+**Game**
+
+A tabletop game. Most of this data is gathered from BoardGameGeek's XML API.
+
+**Activity**
+
+A gaming activity. An activity is created by a host who sets the date and time, and a headlining game. Users can then request to join this activity by submitting a registration.
+
+**Location**
+
+The location of a user or activity.
+
+**Coordinates**
+
+A pair of coordinates describing a geographic point. These are used as part of locations and to calculate distances.
+
+
+
+**Sponsor**
+
+
 
 ## Persistence
 
