@@ -33,7 +33,7 @@ The numbered arrows show how a request is processed:
 7. The route handler renders a template, using the view model as a rendering context.
 8. The resulting HTML is returned to the client.
 
-The dotted arrow shows an optional dependency on Cloud Object Storage. If Cloud Object Storage is enabled, the routing layer will use it to cache images and avoid deep linking into BoardGameGeek or Facebook.
+The dashed arrow shows an optional dependency on Cloud Object Storage. If Cloud Object Storage is enabled, it is used to cache images and avoid deep linking to BoardGameGeek or Facebook.
 
 ## Models
 
@@ -41,19 +41,19 @@ The following types are used throughout the application:
 
 **User**
 
-A user has one or more authentication credentials and can host and join activities.
+A user can host and join activities and has one or more authentication credentials.
 
 **Game**
 
-A tabletop game. Most of this data is gathered from BoardGameGeek's XML API.
+A tabletop game. This data is gathered from BoardGameGeek's XML API.
 
 **Activity**
 
-A gaming activity is created by a host who sets the date and time, and a headlining game. Users can then request to join this activity by submitting a registration.
+A gaming activity created by a host who sets the date, time, and headlining game. Other users can request to join this activity by submitting a registration.
 
 **Conversation**
 
-A conversation between two users regarding an activity. Notifications regarding an activity and its registrations show up as messages in a conversation.
+A conversation between a host and a player. Notifications regarding the activity and its registrations show up as messages in the conversation.
 
 **Location**
 
@@ -69,22 +69,43 @@ Sponsors aren't users and are stored separately. A sponsor has a weight that det
 
 ## Persistence
 
-### Layer
+### Layers
 
-Persistence is implemented as a proper layer. While the routing layer isn't completely agnostic of how the persistence layer is implemented, it only interfaces with the persistence layer and never the database directly.
+Persistence is implemented as a layer. While the routing layer isn't completely agnostic of how the persistence layer is implemented, it only interfaces with the persistence layer and never the database directly.
 
 There is a one-way dependency between the routing layer and the persistence layer. The routing layer depends on the persistence layer, but the latter is agnostic of how it is used.
 
-### Extension-oriented
+### Extensions
 
-### Conversion
-- Extend models for BSON Primitive, also BSONExtensions
+The persistence layer is represented by a single [`Persistence`](https://github.com/svanimpe/around-the-table/blob/master/Sources/AroundTheTable/Persistence/Persistence.swift) object. Instead of creating separate repository types, repositories are implemented as extensions on the `Persistence` type. For example, [**ActivityRepository.swift**](https://github.com/svanimpe/around-the-table/blob/master/Sources/AroundTheTable/Persistence/ActivityRepository.swift) contains the following:
+
+```swift
+extension Persistence {
+
+  // Persistence methods related to activities...
+
+}
+```
+
+This technique has several benefits:
+
+- There is only one object that holds state and has access to the database.
+- There is only one object to inject into users of the persistence layer.
+- A single object improves discoverability. All persistence operations are methods on this object. The grouping of methods into repositories is somewhat arbitrary.
+
+### BSON conversion
+
+Model types include extensions to conform them to the `BSON.Primitive` protocol. This makes it possible to use models in BSON documents.
+
+These extensions also include a failable initializer to initialize a model from a BSON primitive. These initializers are similar to the ones provided by MongoKitten.
+
+Finally, [**BSONExtensions.swift**](https://github.com/svanimpe/around-the-table/blob/master/Sources/AroundTheTable/Models/BSONExtensions.swift) adds `BSON.Primitive` conformance to Swift types, such as ranges and URLs, so they can also be used in BSON documents.
 
 ### SQL vs. NoSQL
 
 The primary reason this project uses MongoDB is that, at the time the project started, it had by far the best driver support, thanks to [MongoKitten](https://github.com/OpenKitten/MongoKitten).
 
-While this choice has provided some benefits, it also has it drawbacks. We'd love to see a fork of this project reimplement the persistence layer on top of a properly normalized SQL database. This would allow us to compare both implementations and re-evaluate our decision.
+While this choice has provided some benefits, it also has its drawbacks. We'd love to see a fork of this project reimplement the persistence layer on top of a properly normalized SQL database. This would let us compare both implementations and re-evaluate our decision.
 
 ## Routes
 
