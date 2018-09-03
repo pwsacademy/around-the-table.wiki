@@ -1,5 +1,3 @@
-[work in progress]
-
 This page gives an overview of Around The Table's architecture and some of the patterns used in its implementation.
 
 ## Modules
@@ -39,31 +37,31 @@ The dashed arrow shows an optional dependency on Cloud Object Storage. If Cloud 
 
 The following types are used throughout the application:
 
-**User**
+[**User**](https://github.com/svanimpe/around-the-table/blob/master/Sources/AroundTheTable/Models/User.swift)
 
 A user can host and join activities and has one or more authentication credentials.
 
-**Game**
+[**Game**](https://github.com/svanimpe/around-the-table/blob/master/Sources/AroundTheTable/Models/Game.swift)
 
 A tabletop game. This data is gathered from BoardGameGeek's XML API.
 
-**Activity**
+[**Activity**](https://github.com/svanimpe/around-the-table/blob/master/Sources/AroundTheTable/Models/Activity.swift)
 
 A gaming activity created by a host who sets the date, time, and headlining game. Other users can request to join this activity by submitting a registration.
 
-**Conversation**
+[**Conversation**](https://github.com/svanimpe/around-the-table/blob/master/Sources/AroundTheTable/Models/Conversation.swift)
 
 A conversation between a host and a player. Notifications regarding the activity and its registrations show up as messages in the conversation.
 
-**Location**
+[**Location**](https://github.com/svanimpe/around-the-table/blob/master/Sources/AroundTheTable/Models/Location.swift)
 
 The location of a user or activity.
 
-**Coordinates**
+[**Coordinates**](https://github.com/svanimpe/around-the-table/blob/master/Sources/AroundTheTable/Models/Coordinates.swift)
 
 A pair of coordinates describing a geographic point. These are used as part of locations and to calculate distances.
 
-**Sponsor**
+[**Sponsor**](https://github.com/svanimpe/around-the-table/blob/master/Sources/AroundTheTable/Models/Sponsor.swift)
 
 Sponsors aren't users and are stored separately. A sponsor has a weight that determines how often the sponsor is shown.
 
@@ -77,13 +75,17 @@ There is a one-way dependency between the routing layer and the persistence laye
 
 ### Extensions
 
-The persistence layer is represented by a single [`Persistence`](https://github.com/svanimpe/around-the-table/blob/master/Sources/AroundTheTable/Persistence/Persistence.swift) object. Instead of creating separate repository types, repositories are implemented as extensions on the `Persistence` type. For example, [**ActivityRepository.swift**](https://github.com/svanimpe/around-the-table/blob/master/Sources/AroundTheTable/Persistence/ActivityRepository.swift) contains the following:
+The persistence layer is represented by a single [`Persistence`](https://github.com/svanimpe/around-the-table/blob/master/Sources/AroundTheTable/Persistence/Persistence.swift) object. Instead of creating separate repository types, repositories are implemented as extensions on the [`Persistence`](https://github.com/svanimpe/around-the-table/blob/master/Sources/AroundTheTable/Persistence/Persistence.swift)  type.
 
 ```swift
+/*
+ * UserRepository.swift
+ */
 extension Persistence {
 
-  // Persistence methods related to activities...
-
+  func add(_ user: User) { /* ... */ }
+  func user(withID id: ObjectId) { /* ... */ }
+  func update(_ user: User) { /* ... */ }
 }
 ```
 
@@ -109,19 +111,107 @@ While this choice has provided some benefits, it also has its drawbacks. We'd lo
 
 ## Routes
 
-- Extension oriented
-- Subrouters (router.route("prefix"))
+### Extensions
 
-## Forms
+The routing layer, like the persistence layer, consists of a single object with various extensions.
 
-- Don't reuse types
+The [`Routes`](https://github.com/svanimpe/around-the-table/blob/master/Sources/AroundTheTable/Routes/Routes.swift) object holds state, such as a [`Persistence`](https://github.com/svanimpe/around-the-table/blob/master/Sources/AroundTheTable/Persistence/Persistence.swift)  object to access the persistence layer, and configures a Kitura `Router` with the application's routes.
 
-## View models
+```swift
+/*
+ * Routes.swift
+ */
+class Routes {
 
-- Don't reuse types, local reasoning!
+  let persistence: Persistence
 
-## Views
+  func configure(using router: Router) {
+    /* ... */
+  }
+}
+```
 
-- Separate templates per use case, not per page, to simplify control flow
-- Use template inheritance (extends) and composition (include)
-- CodableExtensions
+### Hierarchy
+
+Routes form a hierarchy. The configuration method defined in [**Routes.swift**](https://github.com/svanimpe/around-the-table/blob/master/Sources/AroundTheTable/Routes/Routes.swift) delegates to configuration methods defined in extensions, each of which is passed a subrouter to configure and can in turn create more subrouters.
+
+```swift
+/*
+ * Routes.swift
+ */
+class Routes {
+
+  func configure(using router: Router) {
+    /* ... */
+    configureWebRoutes(using: router.route("web"))
+  }
+}
+
+/*
+ * WebRoutes.swift
+ */
+class Routes {
+
+  func configureWebRoutes(using router: Router) {
+    /* ... */
+    configureWebUserRoutes(using: router.route("user"))
+  }
+}
+
+/*
+ * WebUserRoutes.swift
+ */
+class Routes {
+
+  func configureWebUserRoutes(using router: Router) {
+    /* ... */
+  }
+}
+```
+
+## Input and output
+
+The routing layer uses the following components to handle input from and output to the user.
+
+### Forms
+
+When the user submits a form through a POST request, this form is parsed using a `Codable` form type. This provides a type-safe way to parse form data.
+
+Form types adhere to the following conventions:
+
+- A property's name matches the corresponding `<input>` tag's `name` attribute.
+- Optional form fields are modelled using optionals, not sentinel values.
+- When multiple form fields (such as date components) represent a compound value (such as a date), a computed property is added to return the compound value. This property may return `nil` if one of the form fields is invalid.
+- If a form requires validation, a computed property `isValid` is added to perform this validation.
+
+Route handlers use the following pattern to parse a form:
+
+```swift
+guard let form = try? request.read(as: SomeForm.self), form.isValid else {
+  response.status(.badRequest)
+  return next()
+}
+```
+
+This returns a **400 Bad Request** response when a form fails to parse or is invalid.
+
+### View models
+
+View models are `Codable` types that provide a rendering context. They provide a type-safe way of building a rendering context. Kitura converts view models to dictionaries when rendering a response:
+
+```swift
+try response.render("template", with: someViewModel)
+```
+
+View models are single-use types and are never shared. Every template has its own view model and model types aren't used as view models (except for trivial types). While this does result in many similar types, it greatly improves local reasoning, making the application much easier to understand and maintain.
+
+[**CodableExtensions.swift**](https://github.com/svanimpe/around-the-table/blob/master/Sources/AroundTheTable/Models/CodableExtensions.swift) adds `Codable` conformance to Swift types that are commonly used in view models, such as ranges.
+
+### Views
+
+Stencil templates are used to render HTML. Inheritance (`{% extends %}`) and composition (`{% include %}`) are used to structure templates:
+
+- All templates inherit from the parent template [**base.stencil**](https://github.com/svanimpe/around-the-table/blob/master/Views/nl_BE/base.stencil) which provides the main structure of a page.
+- Common snippets have their own files and are included where needed. Snippets can include JavaScript and can be parameterized, effectively creating reusable component, such as an [address picker](https://github.com/svanimpe/around-the-table/blob/master/Views/nl_BE/snippets/address-picker.stencil).
+
+A single endpoint may have multiple templates. The activity page, for example, has different templates for when the user is a player or a host. While this does result in some duplicate code, it greatly reduces the complexity of the templates.
