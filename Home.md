@@ -8,7 +8,7 @@ This project uses the [Swift](https://swift.org) programming language. If you're
 
 ### Kitura
 
-[Kitura](https://www.kitura.io) is both our web server and web framework. If you haven't used Kitura before, explore some of their [tutorials](https://www.kitura.io/learn.html) first.
+[Kitura](https://www.kitura.dev) is both our web server and web framework. If you haven't used Kitura before, explore some of their [tutorials](https://www.kitura.dev/learn) first.
 
 ### Stencil
 
