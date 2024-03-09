@@ -4,7 +4,7 @@ This page explains how the project is configured and lists the available setting
 
 Settings are loaded from two sources:
 
-- [**settings.json**](https://github.com/svanimpe/around-the-table/blob/master/Configuration/settings.json) contains default settings suitable for a development environment.
+- [**settings.json**](https://github.com/pwsacademy/around-the-table/blob/master/Configuration/settings.json) contains default settings suitable for a development environment.
 - Environment variables provide private settings, such as API tokens, and overwrite default settings.
 
 Settings follow these naming conventions:
@@ -14,13 +14,13 @@ Settings follow these naming conventions:
 - Double underscores are used as separators for nested settings.
 - The prefix **ATT** is used to avoid conflicts with other environment variables.
 
-The [`Settings`](https://github.com/svanimpe/around-the-table/blob/master/Sources/AroundTheTable/Settings.swift) type provides type-safe access to settings. It uses the [Configuration](https://github.com/IBM-Swift/Configuration) package to load and merge settings from both sources.
+The [`Settings`](https://github.com/pwsacademy/around-the-table/blob/master/Sources/AroundTheTable/Settings.swift) type provides type-safe access to settings. It uses the [Configuration](https://github.com/IBM-Swift/Configuration) package to load and merge settings from both sources.
 
 ## Basic settings
 
 **ATT__CUSTOM_DOMAIN**
 
-If you've configured a custom domain name for your production instance, set it here. The [forwarding middleware](https://github.com/svanimpe/around-the-table/blob/master/Sources/AroundTheTable/Middleware/ForwardingMiddleware.swift) will then forward all requests to this custom domain name.
+If you've configured a custom domain name for your production instance, set it here. The [forwarding middleware](https://github.com/pwsacademy/around-the-table/blob/master/Sources/AroundTheTable/Middleware/ForwardingMiddleware.swift) will then forward all requests to this custom domain name.
 
 The value of this setting must not include a protocol, as this is handled elsewhere. An example value is `www.rond-de-tafel.be`.
 
@@ -32,7 +32,7 @@ A placeholder image for games that lack a cover image. This should be about 500x
 
 The value of this setting must be an absolute or relative URL, suitable for use in an `img` tag.
 
-A default value is provided by [**settings.json**](https://github.com/svanimpe/around-the-table/blob/master/Configuration/settings.json)
+A default value is provided by [**settings.json**](https://github.com/pwsacademy/around-the-table/blob/master/Configuration/settings.json)
 
 **ATT__DEFAULT_GAME_THUMBNAIL**
 
@@ -40,7 +40,7 @@ A thumbnail version of the previous image. This should be about 200x200px in siz
 
 The value of this setting must be an absolute or relative URL, suitable for use in an `img` tag.
 
-A default value is provided by [**settings.json**](https://github.com/svanimpe/around-the-table/blob/master/Configuration/settings.json)
+A default value is provided by [**settings.json**](https://github.com/pwsacademy/around-the-table/blob/master/Configuration/settings.json)
 
 **ATT__DEFAULT_PROFILE_PICTURE**
 
@@ -48,19 +48,19 @@ The default profile picture for a user. This should be about 200x200px in size.
 
 The value of this setting must be an absolute or relative URL, suitable for use in an `img` tag.
 
-A default value is provided by [**settings.json**](https://github.com/svanimpe/around-the-table/blob/master/Configuration/settings.json)
+A default value is provided by [**settings.json**](https://github.com/pwsacademy/around-the-table/blob/master/Configuration/settings.json)
 
 **ATT__GOOGLE__SECRET**
 
 An API key for Google Maps and Places.
 
-A default value is provided by [**settings.json**](https://github.com/svanimpe/around-the-table/blob/master/Configuration/settings.json). However, the default key is unrestricted and should only be used for development. In a production environment, you should set your own, restricted key.
+A default value is provided by [**settings.json**](https://github.com/pwsacademy/around-the-table/blob/master/Configuration/settings.json). However, the default key is unrestricted and should only be used for development. In a production environment, you should set your own, restricted key.
 
 **ATT__SESSION_SECRET**
 
 A secret used to encrypt the session cookie.
 
-A default value is provided by [**settings.json**](https://github.com/svanimpe/around-the-table/blob/master/Configuration/settings.json). In a production environment, you should set your own secret. Any random string will do.
+A default value is provided by [**settings.json**](https://github.com/pwsacademy/around-the-table/blob/master/Configuration/settings.json). In a production environment, you should set your own secret. Any random string will do.
 
 ## Database
 
@@ -68,13 +68,13 @@ A default value is provided by [**settings.json**](https://github.com/svanimpe/a
 
 Configures the database connection. This URI should include all required parameters except for the database name.
 
-A default value is provided by [**settings.json**](https://github.com/svanimpe/around-the-table/blob/master/Configuration/settings.json).
+A default value is provided by [**settings.json**](https://github.com/pwsacademy/around-the-table/blob/master/Configuration/settings.json).
 
 **ATT__DATABASE__NAME**
 
 The database name. 
 
-A default value is provided by [**settings.json**](https://github.com/svanimpe/around-the-table/blob/master/Configuration/settings.json).
+A default value is provided by [**settings.json**](https://github.com/pwsacademy/around-the-table/blob/master/Configuration/settings.json).
 
 **ATT__DATABASE__SERVICE**
 
@@ -89,31 +89,31 @@ This setting is optional and should only be set in a cloud environment. If set, 
 
 The default location on which empty maps are centered. Set this to a central location in your area.
 
-A default value is provided by [**settings.json**](https://github.com/svanimpe/around-the-table/blob/master/Configuration/settings.json).
+A default value is provided by [**settings.json**](https://github.com/pwsacademy/around-the-table/blob/master/Configuration/settings.json).
 
 **ATT__GOOGLE__COUNTRIES**
 
 An array of country codes. Google Places autocompletion results will be limited to these countries.
 
-A default value is provided by [**settings.json**](https://github.com/svanimpe/around-the-table/blob/master/Configuration/settings.json).
+A default value is provided by [**settings.json**](https://github.com/pwsacademy/around-the-table/blob/master/Configuration/settings.json).
 
 **ATT__LOCALE**
 
 The locale identifier for your area. This is used to localize anything that needs localization, such as views, strings and dates. A list of valid identifiers is available via the `Locale.availableIdentifiers` property.
 
-A default value is provided by [**settings.json**](https://github.com/svanimpe/around-the-table/blob/master/Configuration/settings.json).
+A default value is provided by [**settings.json**](https://github.com/pwsacademy/around-the-table/blob/master/Configuration/settings.json).
 
 To add support for a new locale, you need to localize the following files:
 
 - **Views/locale** contains the templates used to render the web front-end.
 - **Configuration/strings-locale.json** contains all localized strings.\
-The [`Strings`](https://github.com/svanimpe/around-the-table/blob/master/Sources/AroundTheTable/Strings.swift) type provides type-safe access to these strings.
+The [`Strings`](https://github.com/pwsacademy/around-the-table/blob/master/Sources/AroundTheTable/Strings.swift) type provides type-safe access to these strings.
 
 **ATT__TIME_ZONE**
 
 The time zone for your area. This is used to display dates.
 
-A default value is provided by [**settings.json**](https://github.com/svanimpe/around-the-table/blob/master/Configuration/settings.json).
+A default value is provided by [**settings.json**](https://github.com/pwsacademy/around-the-table/blob/master/Configuration/settings.json).
 
 ## Facebook Web Login
 
@@ -136,13 +136,13 @@ Your Facebook App ID.
 
 Your Facebook App Secret.
 
-Default values are provided by [**settings.json**](https://github.com/svanimpe/around-the-table/blob/master/Configuration/settings.json) but these are only enough to run the app. Facebook Web Login won't work unless you provide your own credentials.
+Default values are provided by [**settings.json**](https://github.com/pwsacademy/around-the-table/blob/master/Configuration/settings.json) but these are only enough to run the app. Facebook Web Login won't work unless you provide your own credentials.
 
 ## Cloud Object Storage
 
 Cloud Object Storage is used to cache images returned from BoardGameGeek and Facebook. This avoids deep linking to external servers. There is no need to enable Cloud Object Storage in a development environment, but you should always enable it in a production environment.
 
-See [Deploying to IBM Cloud](https://github.com/svanimpe/around-the-table/wiki/Deploying-to-IBM-Cloud) for information on how to set up Cloud Object Storage, then set the following settings:
+See [Deploying to IBM Cloud](https://github.com/pwsacademy/around-the-table/wiki/Deploying-to-IBM-Cloud) for information on how to set up Cloud Object Storage, then set the following settings:
 
 **ATT__COS__BUCKET_URL**
 
