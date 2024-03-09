@@ -137,8 +137,8 @@ All tests should pass on Linux, but you may see fewer tests. Foundation isn't fu
 
 ## Where to go next
 
-To learn more about how to configure the project, see [Configuration](https://github.com/svanimpe/around-the-table/wiki/Configuration).
+To learn more about how to configure the project, see [Configuration](https://github.com/pwsacademy/around-the-table/wiki/Configuration).
 
-If you'd like to deploy the project to IBM Cloud, see [Deploying to IBM Cloud](https://github.com/svanimpe/around-the-table/wiki/Deploying-to-IBM-Cloud).
+If you'd like to deploy the project to IBM Cloud, see [Deploying to IBM Cloud](https://github.com/pwsacademy/around-the-table/wiki/Deploying-to-IBM-Cloud).
 
-To learn more about how the project works, see [Architecture and patterns](https://github.com/svanimpe/around-the-table/wiki/Architecture-and-patterns).
+To learn more about how the project works, see [Architecture and patterns](https://github.com/pwsacademy/around-the-table/wiki/Architecture-and-patterns).
