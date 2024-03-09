@@ -17,7 +17,7 @@ Around The Table is a server-side web application. It processes GET and POST req
 Here's an overview of the application's architecture:
 
 <p align="center">
-    <img src="https://github.com/svanimpe/around-the-table/blob/master/Documentation/Wiki/architecture.png" alt="Architecture diagram">
+    <img src="https://github.com/pwsacademy/around-the-table/blob/master/Documentation/Wiki/architecture.png" alt="Architecture diagram">
 </p>
 
 The numbered arrows show how a request is processed:
@@ -37,31 +37,31 @@ The dashed arrow shows an optional dependency on Cloud Object Storage. If Cloud 
 
 The following types are used throughout the application:
 
-[**User**](https://github.com/svanimpe/around-the-table/blob/master/Sources/AroundTheTable/Models/User.swift)
+[**User**](https://github.com/pwsacademy/around-the-table/blob/master/Sources/AroundTheTable/Models/User.swift)
 
 A user can host and join activities.
 
-[**Game**](https://github.com/svanimpe/around-the-table/blob/master/Sources/AroundTheTable/Models/Game.swift)
+[**Game**](https://github.com/pwsacademy/around-the-table/blob/master/Sources/AroundTheTable/Models/Game.swift)
 
 A tabletop game. This data is gathered from BoardGameGeek's XML API.
 
-[**Activity**](https://github.com/svanimpe/around-the-table/blob/master/Sources/AroundTheTable/Models/Activity.swift)
+[**Activity**](https://github.com/pwsacademy/around-the-table/blob/master/Sources/AroundTheTable/Models/Activity.swift)
 
 A gaming activity created by a host who sets the date, time, and headlining game. Other users can request to join this activity by submitting a registration.
 
-[**Conversation**](https://github.com/svanimpe/around-the-table/blob/master/Sources/AroundTheTable/Models/Conversation.swift)
+[**Conversation**](https://github.com/pwsacademy/around-the-table/blob/master/Sources/AroundTheTable/Models/Conversation.swift)
 
 A conversation between a host and a player. Notifications regarding the activity and its registrations show up as messages in the conversation.
 
-[**Location**](https://github.com/svanimpe/around-the-table/blob/master/Sources/AroundTheTable/Models/Location.swift)
+[**Location**](https://github.com/pwsacademy/around-the-table/blob/master/Sources/AroundTheTable/Models/Location.swift)
 
 The location of a user or activity.
 
-[**Coordinates**](https://github.com/svanimpe/around-the-table/blob/master/Sources/AroundTheTable/Models/Coordinates.swift)
+[**Coordinates**](https://github.com/pwsacademy/around-the-table/blob/master/Sources/AroundTheTable/Models/Coordinates.swift)
 
 A pair of coordinates describing a geographic point. These are used as part of locations and to calculate distances.
 
-[**Sponsor**](https://github.com/svanimpe/around-the-table/blob/master/Sources/AroundTheTable/Models/Sponsor.swift)
+[**Sponsor**](https://github.com/pwsacademy/around-the-table/blob/master/Sources/AroundTheTable/Models/Sponsor.swift)
 
 Sponsors aren't users and are stored separately. A sponsor has a weight that determines how often the sponsor is shown.
 
@@ -75,7 +75,7 @@ There is a one-way dependency between the routing layer and the persistence laye
 
 ### Extensions
 
-The persistence layer is represented by a single [`Persistence`](https://github.com/svanimpe/around-the-table/blob/master/Sources/AroundTheTable/Persistence/Persistence.swift) object. Instead of creating separate repository types, repositories are implemented as extensions on the [`Persistence`](https://github.com/svanimpe/around-the-table/blob/master/Sources/AroundTheTable/Persistence/Persistence.swift)  type.
+The persistence layer is represented by a single [`Persistence`](https://github.com/pwsacademy/around-the-table/blob/master/Sources/AroundTheTable/Persistence/Persistence.swift) object. Instead of creating separate repository types, repositories are implemented as extensions on the [`Persistence`](https://github.com/pwsacademy/around-the-table/blob/master/Sources/AroundTheTable/Persistence/Persistence.swift)  type.
 
 ```swift
 /*
@@ -101,7 +101,7 @@ Model types include extensions to conform them to the `BSON.Primitive` protocol.
 
 These extensions also include a failable initializer to initialize a model from a BSON primitive, similar to the initializers provided by MongoKitten.
 
-[**BSONExtensions.swift**](https://github.com/svanimpe/around-the-table/blob/master/Sources/AroundTheTable/Models/BSONExtensions.swift) adds `BSON.Primitive` conformance to Swift types, such as ranges and URLs, so they can be used in BSON documents.
+[**BSONExtensions.swift**](https://github.com/pwsacademy/around-the-table/blob/master/Sources/AroundTheTable/Models/BSONExtensions.swift) adds `BSON.Primitive` conformance to Swift types, such as ranges and URLs, so they can be used in BSON documents.
 
 ### SQL vs. NoSQL
 
@@ -115,7 +115,7 @@ While this choice has provided some benefits, it also has its drawbacks. We'd lo
 
 The routing layer, like the persistence layer, consists of a single object with various extensions.
 
-The [`Routes`](https://github.com/svanimpe/around-the-table/blob/master/Sources/AroundTheTable/Routes/Routes.swift) object holds state, such as a [`Persistence`](https://github.com/svanimpe/around-the-table/blob/master/Sources/AroundTheTable/Persistence/Persistence.swift)  object to access the persistence layer, and configures a Kitura `Router` with the application's routes.
+The [`Routes`](https://github.com/pwsacademy/around-the-table/blob/master/Sources/AroundTheTable/Routes/Routes.swift) object holds state, such as a [`Persistence`](https://github.com/pwsacademy/around-the-table/blob/master/Sources/AroundTheTable/Persistence/Persistence.swift)  object to access the persistence layer, and configures a Kitura `Router` with the application's routes.
 
 ```swift
 /*
@@ -133,7 +133,7 @@ class Routes {
 
 ### Hierarchy
 
-Routes form a hierarchy. The configuration method defined in [**Routes.swift**](https://github.com/svanimpe/around-the-table/blob/master/Sources/AroundTheTable/Routes/Routes.swift) delegates to configuration methods defined in extensions, each of which is passed a subrouter to configure and can in turn create more subrouters.
+Routes form a hierarchy. The configuration method defined in [**Routes.swift**](https://github.com/pwsacademy/around-the-table/blob/master/Sources/AroundTheTable/Routes/Routes.swift) delegates to configuration methods defined in extensions, each of which is passed a subrouter to configure and can in turn create more subrouters.
 
 ```swift
 /*
@@ -205,7 +205,7 @@ try response.render("template", with: someViewModel)
 
 View models are single-use types and are never shared. Each template has its own view model. Model types aren't reused as view models, except for trivial types. While this does result in many similar types, it greatly improves local reasoning, making the application much easier to understand and maintain.
 
-[**CodableExtensions.swift**](https://github.com/svanimpe/around-the-table/blob/master/Sources/AroundTheTable/Models/CodableExtensions.swift) adds `Codable` conformance to Swift types that are commonly used in view models, such as ranges.
+[**CodableExtensions.swift**](https://github.com/pwsacademy/around-the-table/blob/master/Sources/AroundTheTable/Models/CodableExtensions.swift) adds `Codable` conformance to Swift types that are commonly used in view models, such as ranges.
 
 ### Views
 
@@ -213,7 +213,7 @@ Stencil templates are used to render HTML.
 
 Inheritance, `{% extends %}`, and composition, `{% include %}`, provide structure and reuse:
 
-- All templates inherit from the parent template [**base.stencil**](https://github.com/svanimpe/around-the-table/blob/master/Views/nl_BE/base.stencil) which defines the main structure of a page.
-- Common snippets have their own files and are included where needed. Snippets can include JavaScript and can be configured, effectively creating reusable components, such as an [address picker](https://github.com/svanimpe/around-the-table/blob/master/Views/nl_BE/snippets/address-picker.stencil).
+- All templates inherit from the parent template [**base.stencil**](https://github.com/pwsacademy/around-the-table/blob/master/Views/nl_BE/base.stencil) which defines the main structure of a page.
+- Common snippets have their own files and are included where needed. Snippets can include JavaScript and can be configured, effectively creating reusable components, such as an [address picker](https://github.com/pwsacademy/around-the-table/blob/master/Views/nl_BE/snippets/address-picker.stencil).
 
 A single endpoint may use multiple templates. The activity page, for example, has different templates for when the user is a player or a host. While this does result in some duplicated code, it greatly reduces the complexity of the templates.
