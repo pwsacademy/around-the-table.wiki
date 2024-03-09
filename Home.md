@@ -12,7 +12,7 @@ This project uses the [Swift](https://swift.org) programming language. If you're
 
 ### Stencil
 
-HTML pages are rendered using [Stencil](https://github.com/stencilproject/Stencil) templates. Kitura's [tutorial](https://www.kitura.io/guides/templating/stenciltemplate.html) on templating with Stencil should be enough to get you started.
+HTML pages are rendered using [Stencil](https://github.com/stencilproject/Stencil) templates. Kitura's [tutorial](https://www.kitura.dev/docs/web/what-is-templating) on templating with Stencil should be enough to get you started.
 
 For the web front-end, you'll also need basic HTML, CSS and JavaScript skills.
 
