@@ -26,8 +26,4 @@ We recommend you explore the [Swift Blog](https://github.com/svanimpe/swift-blog
 
 ## Getting started
 
-Once you've checked off these prerequisites, head over to the [getting started](https://github.com/svanimpe/around-the-table/wiki/Getting-started) page to learn how to run this project.
-
-## License
-
-If you intend to use our source code or deploy an instance of Around The Table for your gaming community, read our [license information](https://github.com/svanimpe/around-the-table/wiki/License-information) first.
+Once you've checked off these prerequisites, head over to the [getting started](https://github.com/pwsacademy/around-the-table/wiki/Getting-started) page to learn how to run this project.
